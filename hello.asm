@@ -1,5 +1,4 @@
 ;MY FIRST SHIT THING WRITTEN IN ASM (20261227)
-.386p
 .model small
 .stack 200h
 
@@ -11,7 +10,8 @@ len equ $-msg ;“Hello World” -> 11?
 start:
 	mov ax, @data; should be at the first because the imm(immediate number) num should be firstly put into the ax
 	mov ds, ax
-	mov ah, 09h; ECHO
+	mov ah, 40h; ECHO
+	mov cx, len; 11
 	mov dx, offset msg
 	int 21h; go
 	mov ah, 4Ch; quit
